@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
+
+body {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* Left sidebar, auto-sized center, right sidebar */
+    grid-template-rows: auto 1fr; /* A row for the board and a row for the turn indicator */
+    grid-template-areas:
+        "left main right"
+        ". bottom .";
+    align-items: center;
+    justify-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #262424;
+    font-family: 'Cinzel', serif;
+    overflow: hidden;
+}
+
+.board-container {
+    grid-area: main;
+    perspective: 1000px;
+    cursor: grab;
+}
+
+#chessboard {
+    display: grid;
+    grid-template-columns: repeat(8, 65px);
+    grid-template-rows: repeat(8, 65px);
+    border: 15px solid #3d2a1a;
+    border-radius: 5px;
+    transform: rotateX(55deg) rotateZ(0deg);
+    transform-style: preserve-3d;
+    box-shadow: 0 50px 35px -20px rgba(0, 0, 0, 0.6);
+}
+
+.cell {
+    width: 65px;
+    height: 65px;
+    font-size: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: all 0.15s ease-out;
+    opacity: 0;
+}
+
+.cell:hover {
+    outline: 3px solid rgba(255, 223, 186, 0.8);
+    outline-offset: -3px;
+    transform: translateY(-2px);
+}
+
+.light { background-color: #f0d9b5; }
+.dark { background-color: #b58863; }
+.white-piece { color: #f0d9b5; }
+.black-piece { color: #3d2a1a; }
+
+.falling-piece {
+    animation: pieceFall 0.5s ease-out forwards;
+}
+
+@keyframes pieceFall {
+    from { transform: translateY(-100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+#turn-indicator {
+    grid-area: bottom;
+    padding: 10px 25px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 1.5em;
+    color: #fff;
+    font-weight: bold;
+}
+
+.player-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 200px;
+    text-align: center;
+    color: #fff;
+    font-weight: bold;
+}
+
+.player-display.white {
+    grid-area: left;
+}
+
+.player-display.black {
+    grid-area: right;
+}
+
+.player-display div {
+    font-size: 1.2em;
+    min-height: 25px;
+}
+
+.player-display button { 
+    font-family: 'Cinzel', serif;
+    font-size: 0.9em;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.player-display button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.timer {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.3s ease;
+}
+
+.player-display.active .timer {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+
+.selected {
+    background-color: rgba(118, 150, 86, 0.7) !important;
+}
+
+.valid-move {
+    position: relative;
+}
+.valid-move::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 35%;
+    height: 35%;
+    background-color: rgba(118, 150, 86, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+}
+/* In styles.css */
+
+#chessboard {
+    display: grid;
+    grid-template-columns: repeat(8, 65px);
+    grid-template-rows: repeat(8, 65px);
+    border: 15px solid #3d2a1a;
+    border-radius: 5px;
+    transform: rotateX(55deg) rotateZ(0deg);
+    transform-style: preserve-3d;
+    box-shadow: 0 50px 35px -20px rgba(0, 0, 0, 0.6);
+    /* NEW: Add this line for smooth rotation */
+    transition: transform 1s ease-in-out;
+}
